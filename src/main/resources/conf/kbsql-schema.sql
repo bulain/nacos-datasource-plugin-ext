@@ -42,21 +42,28 @@ create unique index uk_configinfo_1 on config_info (data_id,group_id,tenant_id);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_aggr   */
+/*   表名称 = config_info_gray   */
 /******************************************/
-create table config_info_aggr (
-  id bigint not null generated always as identity,
-  data_id varchar(255) not null,
-  group_id varchar(128) not null,
-  datum_id varchar(255) not null,
-  content text not null,
-  gmt_modified date not null,
-  app_name varchar(128),
-  tenant_id varchar(128) default '',
-  primary key (id)
+CREATE TABLE config_info_gray (
+  id                 bigint       NOT NULL generated always as identity,
+  data_id            varchar(255) NOT NULL,
+  group_id           varchar(128) NOT NULL,
+  tenant_id          varchar(128)          default '',
+  gray_name          varchar(128) NOT NULL,
+  gray_rule          text,
+  app_name           varchar(128),
+  src_ip             varchar(128),
+  src_user           varchar(128)          default '',
+  content            text,
+  md5                varchar(32)           default NULL,
+  encrypted_data_key varchar(32)           default NULL,
+  gmt_create         date         not null default localtimestamp,
+  gmt_modified       date         not null default localtimestamp,
+  PRIMARY KEY (id)
 );
-create unique index uk_configinfoaggr_1 on config_info_aggr (data_id,group_id,tenant_id,datum_id);
-
+create unique index uk_configinfogray_1 on config_info_gray(data_id,group_id,tenant_id,gray_name);
+create index idx_configinfogray_2 on config_info_gray(data_id,gmt_modified);
+create index idx_configinfogray_3 on config_info_gray(gmt_modified);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -156,6 +163,9 @@ create table his_config_info (
   op_type char(10),
   tenant_id varchar(128) default '',
   encrypted_data_key text not null,
+  publish_type varchar(50)  default 'formal',
+  gray_name varchar(50)  default null,
+  ext_info text default null,
   primary key (nid)
 );
 create index idx_hisconfiginfo_1 on his_config_info (gmt_create);
@@ -216,7 +226,3 @@ create table permissions (
     action varchar(8) not null
 );
 create unique index uk_permissions_1 on permissions (role,resource,action);
-
-insert into users (username, password, enabled) values ('nacos', '$2a$10$EuWPZHzz32dJN7jexM34MOeYirDdFAZm2kuWj7VEOJhhZkDrxfvUu', 1);
-
-insert into roles (username, role) values ('nacos', 'ROLE_ADMIN');

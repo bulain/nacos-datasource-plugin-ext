@@ -44,6 +44,32 @@ CREATE INDEX idx_configinfo_1 ON config_info(data_id);
 CREATE INDEX idx_configinfo_2 ON config_info(group_id);
 CREATE INDEX idx_configinfo_3 ON config_info(data_id, group_id);
 
+
+/******************************************/
+/*   数据库全名 = nacos_config   */
+/*   表名称 = config_info_gray   */
+/******************************************/
+CREATE TABLE config_info_gray (
+  id                 bigint       NOT NULL identity,
+  data_id            varchar(255) NOT NULL,
+  group_id           varchar(128) NOT NULL,
+  tenant_id          varchar(128)          default '',
+  gray_name          nvarchar(128) NOT NULL,
+  gray_rule          ntext,
+  app_name           nvarchar(128),
+  src_ip             varchar(128),
+  src_user           varchar(128)          default '',
+  content            ntext,
+  md5                varchar(32)           default NULL,
+  encrypted_data_key varchar(32)           default NULL,
+  gmt_create         datetime         not null DEFAULT '2010-05-05 00:00:00',
+  gmt_modified       datetime         not null DEFAULT '2010-05-05 00:00:00',
+  PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX uk_configinfogray_1 ON config_info_gray(data_id,group_id,tenant_id,gray_name);
+CREATE INDEX idx_configinfogray_2 ON config_info_gray(data_id,gmt_modified);
+CREATE INDEX idx_configinfogray_3 ON config_info_gray(gmt_modified);
+
 /******************************************/
 /*   数据库全名 = nacos_config   */
 /*   表名称 = his_config_info   */
@@ -220,7 +246,3 @@ CREATE TABLE permissions (
     action varchar(8) NOT NULL,
     constraint uk_permissions_1 UNIQUE (role,resource,action)
 );
-
-INSERT INTO users (username, password, enabled) VALUES ('nacos', '$2a$10$EuWPZHzz32dJN7jexM34MOeYirDdFAZm2kuWj7VEOJhhZkDrxfvUu', 1);
-
-INSERT INTO roles (username, role) VALUES ('nacos', 'ROLE_ADMIN');
