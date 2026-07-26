@@ -1,5 +1,5 @@
 /*
- * Copyright 1999-2025 Bulain.
+ * Copyright 1999-2024 Bulain.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ create table config_info (
   group_id varchar(128),
   content text not null,
   md5 varchar(32),
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
+  gmt_create date not null default localtimestamp,
+  gmt_modified date not null default localtimestamp,
   src_user text,
   src_ip varchar(50),
   app_name varchar(128),
@@ -35,97 +35,35 @@ create table config_info (
   effect varchar(64),
   type varchar(64),
   c_schema text,
-  encrypted_data_key text not null,
+  encrypted_data_key varchar(1024) default '',
   primary key (id)
 ) ;
 create unique index uk_configinfo_1 on config_info (data_id,group_id,tenant_id);
 
 /******************************************/
-/*   数据库全名 = nacos_config               */
-/*   表名称 = config_info_gray  since 2.5.0 */
+/*   数据库全名 = nacos_config   */
+/*   表名称 = config_info_gray   since 2.5.0   */
 /******************************************/
 create table config_info_gray (
-    id bigint not null generated always as identity,
-    data_id varchar(255) not null,
-    group_id varchar(128) not null,
-    content text not null,
-    md5 varchar(32),
-    src_user text,
-    src_ip varchar(100),
-    gmt_create timestamp not null default localtimestamp,
-    gmt_modified timestamp not null default localtimestamp,
-    app_name varchar(128),
-    tenant_id varchar(128) default '',
-    gray_name varchar(128) not null,
-    gray_rule text not null,
-    encrypted_data_key varchar(256) not null default '',
-    primary key (id)
-);
-
-create unique index uk_config_info_gray_1 on config_info_gray (data_id,group_id,tenant_id,gray_name);
-create index idx_config_info_gray_1 on config_info_gray(data_id,gmt_modified);
-create index idx_config_info_gray_2 on config_info_gray(gmt_modified);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_aggr   */
-/******************************************/
-create table config_info_aggr (
   id bigint not null generated always as identity,
   data_id varchar(255) not null,
   group_id varchar(128) not null,
-  datum_id varchar(255) not null,
-  content text not null,
-  gmt_modified timestamp not null,
-  app_name varchar(128),
-  tenant_id varchar(128) default '',
-  primary key (id)
-);
-create unique index uk_configinfoaggr_1 on config_info_aggr (data_id,group_id,tenant_id,datum_id);
-
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_beta   */
-/******************************************/
-create table config_info_beta (
-  id bigint not null generated always as identity,
-  data_id varchar(255) not null,
-  group_id varchar(128) not null,
-  app_name varchar(128),
-  content text not null,
-  beta_ips varchar(1024),
-  md5 varchar(32),
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
-  src_user text,
-  src_ip varchar(50),
-  tenant_id varchar(128) default '',
-  encrypted_data_key text not null,
-  primary key (id)
-);
-create unique index uk_configinfobeta_1 on config_info_beta (data_id,group_id,tenant_id);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_tag   */
-/******************************************/
-create table config_info_tag (
-  id bigint not null generated always as identity,
-  data_id varchar(255) not null,
-  group_id varchar(128) not null,
-  tenant_id varchar(128) default '',
-  tag_id varchar(128) not null,
-  app_name varchar(128),
   content text not null,
   md5 varchar(32),
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
   src_user text,
-  src_ip varchar(50),
+  src_ip varchar(100),
+  gmt_create timestamp(3) not null default localtimestamp,
+  gmt_modified timestamp(3) not null default localtimestamp,
+  app_name varchar(128),
+  tenant_id varchar(128) default '',
+  gray_name varchar(128) not null,
+  gray_rule text not null,
+  encrypted_data_key varchar(256) default '',
   primary key (id)
 );
-create unique index uk_configinfotag_1 on config_info_tag (data_id,group_id,tenant_id,tag_id);
+create unique index uk_configinfogray_1 on config_info_gray (data_id,group_id,tenant_id,gray_name);
+create index idx_configinfogray_1 on config_info_gray (data_id,gmt_modified);
+create index idx_configinfogray_2 on config_info_gray (gmt_modified);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -157,8 +95,8 @@ create table group_capacity (
   max_aggr_count integer not null default '0',
   max_aggr_size integer not null default '0',
   max_history_count integer not null default '0',
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
+  gmt_create date not null default localtimestamp,
+  gmt_modified date not null default localtimestamp,
   primary key (id)
 );
 create unique index uk_groupcapacity_1 on group_capacity (group_id);
@@ -175,13 +113,13 @@ create table his_config_info (
   app_name varchar(128),
   content text not null,
   md5 varchar(32),
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
+  gmt_create date not null default localtimestamp,
+  gmt_modified date not null default localtimestamp,
   src_user text,
   src_ip varchar(50),
   op_type char(10),
   tenant_id varchar(128) default '',
-  encrypted_data_key text not null,
+  encrypted_data_key varchar(1024) default '',
   publish_type varchar(50) default 'formal',
   gray_name varchar(50),
   ext_info text,
@@ -205,8 +143,8 @@ create table tenant_capacity (
   max_aggr_count integer not null default '0',
   max_aggr_size integer not null default '0',
   max_history_count integer not null default '0',
-  gmt_create timestamp not null default localtimestamp,
-  gmt_modified timestamp not null default localtimestamp,
+  gmt_create date not null default localtimestamp,
+  gmt_modified date not null default localtimestamp,
   primary key (id)
 );
 create unique index uk_tenantcapacity_1 on tenant_capacity (tenant_id);
@@ -241,7 +179,7 @@ create unique index uk_roles_1 on roles (username, role);
 
 create table permissions (
     role varchar(50) not null,
-    resource varchar(255) not null,
+    resource varchar(128) not null,
     action varchar(8) not null
 );
 create unique index uk_permissions_1 on permissions (role,resource,action);

@@ -1,5 +1,5 @@
 /*
- * Copyright 1999-2025 Bulain.
+ * Copyright 1999-2024 Bulain.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,7 +35,7 @@ CREATE TABLE config_info (
   effect varchar(64),
   type varchar(64),
   c_schema ntext,
-  encrypted_data_key ntext,
+  encrypted_data_key varchar(1024) DEFAULT '',
   constraint pk_configinfo_1 PRIMARY KEY (id),
   constraint uk_configinfo_1 UNIQUE (data_id,group_id,tenant_id)
 );
@@ -45,29 +45,30 @@ CREATE INDEX idx_configinfo_2 ON config_info(group_id);
 CREATE INDEX idx_configinfo_3 ON config_info(data_id, group_id);
 
 /******************************************/
-/*   表名称 = config_info_gray  since 2.5.0 */
+/*   数据库全名 = nacos_config   */
+/*   表名称 = config_info_gray   since 2.5.0   */
 /******************************************/
 CREATE TABLE config_info_gray (
-    id bigint NOT NULL identity,
-    data_id nvarchar(255) NOT NULL,
-    group_id varchar(128) NOT NULL,
-    content ntext NOT NULL,
-    md5 varchar(32),
-    src_user ntext,
-    src_ip varchar(100),
-    gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-    gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-    app_name nvarchar(128),
-    tenant_id varchar(128) DEFAULT '',
-    gray_name nvarchar(128) NOT NULL,
-    gray_rule ntext NOT NULL,
-    encrypted_data_key varchar(256) NOT NULL DEFAULT '',
-    constraint pk_config_info_gray_1 PRIMARY KEY (id),
-    constraint uk_config_info_gray_1 UNIQUE (data_id,group_id,tenant_id,gray_name)
+  id bigint NOT NULL identity,
+  data_id nvarchar(255) NOT NULL,
+  group_id varchar(128) NOT NULL,
+  content ntext NOT NULL,
+  md5 varchar(32),
+  src_user varchar(128),
+  src_ip varchar(100),
+  gmt_create datetime2(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime2(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  app_name nvarchar(128),
+  tenant_id varchar(128) default '',
+  gray_name nvarchar(128) NOT NULL,
+  gray_rule ntext NOT NULL,
+  encrypted_data_key varchar(256) DEFAULT '',
+  constraint pk_configinfogray_1 PRIMARY KEY (id),
+  constraint uk_configinfogray_1 UNIQUE (data_id,group_id,tenant_id,gray_name)
 );
 
-CREATE INDEX idx_config_info_gray_1 ON config_info_gray(data_id,gmt_modified);
-CREATE INDEX idx_config_info_gray_2 ON config_info_gray(gmt_modified);
+CREATE INDEX idx_configinfogray_1 ON config_info_gray(data_id, gmt_modified);
+CREATE INDEX idx_configinfogray_2 ON config_info_gray(gmt_modified);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -87,7 +88,7 @@ CREATE TABLE his_config_info (
   src_user varchar(128),
   src_ip varchar(50),
   op_type char(10),
-  encrypted_data_key ntext,
+  encrypted_data_key varchar(1024) DEFAULT '',
   publish_type varchar(50) DEFAULT 'formal',
   gray_name varchar(50),
   ext_info ntext,
@@ -97,67 +98,6 @@ CREATE TABLE his_config_info (
 CREATE INDEX idx_hisconfiginfo_1 ON his_config_info(data_id);
 CREATE INDEX idx_hisconfiginfo_2 ON his_config_info(gmt_create);
 CREATE INDEX idx_hisconfiginfo_3 ON his_config_info(gmt_modified);
-
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_beta   */
-/******************************************/
-CREATE TABLE config_info_beta (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  app_name nvarchar(128),
-  content ntext,
-  beta_ips varchar(1024),
-  md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  src_user varchar(128),
-  src_ip varchar(50),
-  encrypted_data_key ntext,
-  constraint pk_configinfobeta_1 PRIMARY KEY (id),
-  constraint uk_configinfobeta_1 UNIQUE (data_id,group_id,tenant_id)
-);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_tag   */
-/******************************************/
-CREATE TABLE config_info_tag (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  tag_id varchar(128) NOT NULL,
-  app_name nvarchar(128),
-  content ntext,
-  md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  src_user varchar(128),
-  src_ip varchar(50),
-  constraint pk_configinfotag_1 PRIMARY KEY (id),
-  constraint uk_configinfotag_1 UNIQUE (data_id,group_id,tenant_id,tag_id)
-);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_aggr   */
-/******************************************/
-CREATE TABLE config_info_aggr (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  datum_id varchar(255) NOT NULL,
-  app_name nvarchar(128),
-  content ntext,
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  constraint pk_configinfoaggr_1 PRIMARY KEY (id),
-  constraint uk_configinfoaggr_1 UNIQUE (data_id,group_id,tenant_id,datum_id)
-);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -244,7 +184,7 @@ CREATE TABLE roles (
 
 CREATE TABLE permissions (
     role varchar(50) NOT NULL,
-    resource nvarchar(512) NOT NULL,
+    resource nvarchar(128) NOT NULL,
     action varchar(8) NOT NULL,
     constraint uk_permissions_1 UNIQUE (role,resource,action)
 );
