@@ -21,29 +21,24 @@
 CREATE TABLE config_info (
   id bigint NOT NULL identity,
   data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  app_name nvarchar(128),
-  content ntext,
+  group_id varchar(128),
+  content nvarchar(max) NOT NULL,
   md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  src_user varchar(128),
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  src_user nvarchar(max),
   src_ip varchar(50),
+  app_name nvarchar(128),
+  tenant_id varchar(128) default '',
   c_desc nvarchar(256),
   c_use varchar(64),
   effect varchar(64),
   type varchar(64),
-  c_schema ntext,
-  encrypted_data_key ntext,
+  c_schema nvarchar(max),
+  encrypted_data_key varchar(1024) default '',
   constraint pk_configinfo_1 PRIMARY KEY (id),
   constraint uk_configinfo_1 UNIQUE (data_id,group_id,tenant_id)
 );
-
-CREATE INDEX idx_configinfo_1 ON config_info(data_id);
-CREATE INDEX idx_configinfo_2 ON config_info(group_id);
-CREATE INDEX idx_configinfo_3 ON config_info(data_id, group_id);
-
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -53,109 +48,22 @@ CREATE TABLE config_info_gray (
   id                 bigint       NOT NULL identity,
   data_id            varchar(255) NOT NULL,
   group_id           varchar(128) NOT NULL,
+  content            nvarchar(max) NOT NULL,
+  md5                varchar(32)           default NULL,
+  src_user           nvarchar(max),
+  src_ip             varchar(100),
+  gmt_create         datetime2(3) not null DEFAULT SYSDATETIME(),
+  gmt_modified       datetime2(3) not null DEFAULT SYSDATETIME(),
+  app_name           nvarchar(128),
   tenant_id          varchar(128)          default '',
   gray_name          nvarchar(128) NOT NULL,
-  gray_rule          ntext,
-  app_name           nvarchar(128),
-  src_ip             varchar(128),
-  src_user           varchar(128)          default '',
-  content            ntext,
-  md5                varchar(32)           default NULL,
-  encrypted_data_key varchar(32)           default NULL,
-  gmt_create         datetime         not null DEFAULT '2010-05-05 00:00:00',
-  gmt_modified       datetime         not null DEFAULT '2010-05-05 00:00:00',
+  gray_rule          nvarchar(max) NOT NULL,
+  encrypted_data_key varchar(256)          default '',
   PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX uk_configinfogray_1 ON config_info_gray(data_id,group_id,tenant_id,gray_name);
 CREATE INDEX idx_configinfogray_2 ON config_info_gray(data_id,gmt_modified);
 CREATE INDEX idx_configinfogray_3 ON config_info_gray(gmt_modified);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = his_config_info   */
-/******************************************/
-CREATE TABLE his_config_info (
-  id bigint NOT NULL,
-  nid bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  app_name nvarchar(128),
-  content ntext,
-  md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00.000',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00.000',
-  src_user varchar(128),
-  src_ip varchar(50),
-  op_type char(10),
-  encrypted_data_key ntext,
-  constraint pk_hisconfiginfo_1 PRIMARY KEY (nid)
-);
-
-CREATE INDEX idx_hisconfiginfo_1 ON his_config_info(data_id);
-CREATE INDEX idx_hisconfiginfo_2 ON his_config_info(gmt_create);
-CREATE INDEX idx_hisconfiginfo_3 ON his_config_info(gmt_modified);
-
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_beta   */
-/******************************************/
-CREATE TABLE config_info_beta (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  app_name nvarchar(128),
-  content ntext,
-  beta_ips varchar(1024),
-  md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  src_user varchar(128),
-  src_ip varchar(50),
-  encrypted_data_key ntext,
-  constraint pk_configinfobeta_1 PRIMARY KEY (id),
-  constraint uk_configinfobeta_1 UNIQUE (data_id,group_id,tenant_id)
-);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_tag   */
-/******************************************/
-CREATE TABLE config_info_tag (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  tag_id varchar(128) NOT NULL,
-  app_name nvarchar(128),
-  content ntext,
-  md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  src_user varchar(128),
-  src_ip varchar(50),
-  constraint pk_configinfotag_1 PRIMARY KEY (id),
-  constraint uk_configinfotag_1 UNIQUE (data_id,group_id,tenant_id,tag_id)
-);
-
-/******************************************/
-/*   数据库全名 = nacos_config   */
-/*   表名称 = config_info_aggr   */
-/******************************************/
-CREATE TABLE config_info_aggr (
-  id bigint NOT NULL identity,
-  data_id nvarchar(255) NOT NULL,
-  group_id varchar(128) NOT NULL,
-  tenant_id varchar(128) default '',
-  datum_id varchar(255) NOT NULL,
-  app_name nvarchar(128),
-  content ntext,
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  constraint pk_configinfoaggr_1 PRIMARY KEY (id),
-  constraint uk_configinfoaggr_1 UNIQUE (data_id,group_id,tenant_id,datum_id)
-);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -181,18 +89,47 @@ CREATE INDEX idx_configtagsrelation_1 ON config_tags_relation(tenant_id);
 /******************************************/
 CREATE TABLE group_capacity (
   id bigint NOT NULL identity,
-  group_id varchar(128) DEFAULT '',
-  quota int DEFAULT 0,
-  usage int DEFAULT 0,
-  max_size int DEFAULT 0,
-  max_aggr_count int DEFAULT 0,
-  max_aggr_size int DEFAULT 0,
-  max_history_count int DEFAULT 0,
-  gmt_create datetime DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime DEFAULT '2010-05-05 00:00:00',
+  group_id varchar(128) NOT NULL DEFAULT '',
+  quota int NOT NULL DEFAULT 0,
+  usage int NOT NULL DEFAULT 0,
+  max_size int NOT NULL DEFAULT 0,
+  max_aggr_count int NOT NULL DEFAULT 0,
+  max_aggr_size int NOT NULL DEFAULT 0,
+  max_history_count int NOT NULL DEFAULT 0,
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   constraint pk_groupcapacity_1 PRIMARY KEY (id),
   constraint uk_groupcapacity_1 UNIQUE (group_id)
 );
+
+/******************************************/
+/*   数据库全名 = nacos_config   */
+/*   表名称 = his_config_info   */
+/******************************************/
+CREATE TABLE his_config_info (
+  id bigint NOT NULL,
+  nid bigint NOT NULL identity,
+  data_id nvarchar(255) NOT NULL,
+  group_id varchar(128) NOT NULL,
+  app_name nvarchar(128),
+  content nvarchar(max) NOT NULL,
+  md5 varchar(32),
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  src_user nvarchar(max),
+  src_ip varchar(50),
+  op_type char(10),
+  tenant_id varchar(128) default '',
+  encrypted_data_key varchar(1024) default '',
+  publish_type varchar(50) default 'formal',
+  gray_name varchar(50) default NULL,
+  ext_info nvarchar(max) default NULL,
+  constraint pk_hisconfiginfo_1 PRIMARY KEY (nid)
+);
+
+CREATE INDEX idx_hisconfiginfo_1 ON his_config_info(gmt_create);
+CREATE INDEX idx_hisconfiginfo_2 ON his_config_info(gmt_modified);
+CREATE INDEX idx_hisconfiginfo_3 ON his_config_info(data_id);
 
 /******************************************/
 /*   数据库全名 = nacos_config   */
@@ -200,15 +137,15 @@ CREATE TABLE group_capacity (
 /******************************************/
 CREATE TABLE tenant_capacity (
   id bigint NOT NULL identity,
-  tenant_id varchar(128) DEFAULT '',
-  quota int DEFAULT 0,
-  usage int DEFAULT 0,
-  max_size int DEFAULT 0,
-  max_aggr_count int DEFAULT 0,
-  max_aggr_size int DEFAULT 0,
-  max_history_count int DEFAULT 0,
-  gmt_create datetime DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime DEFAULT '2010-05-05 00:00:00',
+  tenant_id varchar(128) NOT NULL DEFAULT '',
+  quota int NOT NULL DEFAULT 0,
+  usage int NOT NULL DEFAULT 0,
+  max_size int NOT NULL DEFAULT 0,
+  max_aggr_count int NOT NULL DEFAULT 0,
+  max_aggr_size int NOT NULL DEFAULT 0,
+  max_history_count int NOT NULL DEFAULT 0,
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   constraint pk_tenantcapacity_1 PRIMARY KEY (id),
   constraint uk_tenantcapacity_1 UNIQUE (tenant_id)
 );
@@ -218,7 +155,7 @@ CREATE TABLE tenant_info (
   kp varchar(128) NOT NULL,
   tenant_id varchar(128)  DEFAULT '',
   tenant_name nvarchar(128)  DEFAULT '',
-  tenant_desc nvarchar(256) ,
+  tenant_desc nvarchar(256),
   create_source varchar(32),
   gmt_create bigint NOT NULL,
   gmt_modified bigint NOT NULL,
@@ -242,7 +179,77 @@ CREATE TABLE roles (
 
 CREATE TABLE permissions (
     role varchar(50) NOT NULL,
-    resource nvarchar(512) NOT NULL,
+    resource nvarchar(128) NOT NULL,
     action varchar(8) NOT NULL,
     constraint uk_permissions_1 UNIQUE (role,resource,action)
 );
+
+/******************************************/
+/*   数据库全名 = nacos_config   */
+/*   表名称 = pipeline_execution   */
+/******************************************/
+CREATE TABLE pipeline_execution (
+  execution_id  varchar(64)   NOT NULL,
+  resource_type varchar(32)   NOT NULL,
+  resource_name nvarchar(256) NOT NULL,
+  namespace_id  varchar(128),
+  version       varchar(64),
+  status        varchar(32)   NOT NULL,
+  pipeline      nvarchar(max) NOT NULL,
+  create_time   bigint        NOT NULL,
+  update_time   bigint        NOT NULL,
+  constraint pk_pipelineexecution_1 PRIMARY KEY (execution_id)
+);
+
+/******************************************/
+/*   数据库全名 = nacos_config   */
+/*   表名称 = ai_resource   */
+/******************************************/
+CREATE TABLE ai_resource (
+  id bigint NOT NULL identity,
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  name nvarchar(256) NOT NULL,
+  type varchar(32) NOT NULL,
+  c_desc nvarchar(2048),
+  status varchar(32),
+  namespace_id varchar(128) NOT NULL DEFAULT '',
+  biz_tags nvarchar(1024),
+  ext nvarchar(max),
+  c_from varchar(256) NOT NULL DEFAULT 'local',
+  version_info nvarchar(max),
+  meta_version bigint NOT NULL DEFAULT 1,
+  scope varchar(16) NOT NULL DEFAULT 'PRIVATE',
+  owner nvarchar(128) NOT NULL DEFAULT '',
+  download_count bigint NOT NULL DEFAULT 0,
+  constraint pk_airesource_1 PRIMARY KEY (id),
+  constraint uk_airesource_1 UNIQUE (namespace_id,name,type,c_from)
+);
+CREATE INDEX idx_airesource_1 ON ai_resource(name);
+CREATE INDEX idx_airesource_2 ON ai_resource(type);
+CREATE INDEX idx_airesource_3 ON ai_resource(gmt_modified);
+
+/******************************************/
+/*   数据库全名 = nacos_config   */
+/*   表名称 = ai_resource_version   */
+/******************************************/
+CREATE TABLE ai_resource_version (
+  id bigint NOT NULL identity,
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  type varchar(32) NOT NULL,
+  author nvarchar(128),
+  name nvarchar(256) NOT NULL,
+  c_desc nvarchar(2048),
+  status varchar(32) NOT NULL,
+  version varchar(64) NOT NULL,
+  namespace_id varchar(128) NOT NULL DEFAULT '',
+  storage nvarchar(max),
+  publish_pipeline_info nvarchar(max),
+  download_count bigint NOT NULL DEFAULT 0,
+  constraint pk_airesourceversion_1 PRIMARY KEY (id),
+  constraint uk_airesourceversion_1 UNIQUE (namespace_id,name,type,version)
+);
+CREATE INDEX idx_airesourceversion_1 ON ai_resource_version(name);
+CREATE INDEX idx_airesourceversion_2 ON ai_resource_version(status);
+CREATE INDEX idx_airesourceversion_3 ON ai_resource_version(gmt_modified);
