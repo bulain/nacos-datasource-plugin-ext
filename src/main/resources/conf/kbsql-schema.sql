@@ -35,7 +35,7 @@ create table config_info (
   effect varchar(64),
   type varchar(64),
   c_schema text,
-  encrypted_data_key text not null,
+  encrypted_data_key text,
   primary key (id)
 ) ;
 create unique index uk_configinfo_1 on config_info (data_id,group_id,tenant_id);
@@ -47,7 +47,7 @@ create unique index uk_configinfo_1 on config_info (data_id,group_id,tenant_id);
 CREATE TABLE config_info_gray (
   id                 bigint       NOT NULL generated always as identity,
   data_id            varchar(255) NOT NULL,
-  group_id           varchar(128) NOT NULL,
+  group_id           varchar(128),
   tenant_id          varchar(128)          default '',
   gray_name          varchar(128) NOT NULL,
   gray_rule          text,
@@ -72,7 +72,7 @@ create index idx_configinfogray_3 on config_info_gray(gmt_modified);
 create table config_info_beta (
   id bigint not null generated always as identity,
   data_id varchar(255) not null,
-  group_id varchar(128) not null,
+  group_id varchar(128),
   app_name varchar(128),
   content text not null,
   beta_ips varchar(1024),
@@ -82,7 +82,7 @@ create table config_info_beta (
   src_user text,
   src_ip varchar(50),
   tenant_id varchar(128) default '',
-  encrypted_data_key text not null,
+  encrypted_data_key text,
   primary key (id)
 );
 create unique index uk_configinfobeta_1 on config_info_beta (data_id,group_id,tenant_id);
@@ -94,9 +94,9 @@ create unique index uk_configinfobeta_1 on config_info_beta (data_id,group_id,te
 create table config_info_tag (
   id bigint not null generated always as identity,
   data_id varchar(255) not null,
-  group_id varchar(128) not null,
+  group_id varchar(128),
   tenant_id varchar(128) default '',
-  tag_id varchar(128) not null,
+  tag_id varchar(128),
   app_name varchar(128),
   content text not null,
   md5 varchar(32),
@@ -117,7 +117,7 @@ create table config_tags_relation (
   tag_name varchar(128) not null,
   tag_type varchar(64),
   data_id varchar(255) not null,
-  group_id varchar(128) not null,
+  group_id varchar(128),
   tenant_id varchar(128) default '',
   nid bigint not null generated always as identity,
   primary key (nid)
@@ -152,7 +152,7 @@ create table his_config_info (
   id bigint not null,
   nid bigint not null generated always as identity,
   data_id varchar(255) not null,
-  group_id varchar(128) not null,
+  group_id varchar(128),
   app_name varchar(128),
   content text not null,
   md5 varchar(32),
@@ -162,7 +162,7 @@ create table his_config_info (
   src_ip varchar(50),
   op_type char(10),
   tenant_id varchar(128) default '',
-  encrypted_data_key text not null,
+  encrypted_data_key text,
   publish_type varchar(50)  default 'formal',
   gray_name varchar(50)  default null,
   ext_info text default null,
