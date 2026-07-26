@@ -17,7 +17,6 @@
 package com.bulain.nacos.plugin.datasource.impl.dmsql;
 
 import com.alibaba.nacos.plugin.datasource.mapper.ConfigMigrateMapper;
-import com.bulain.nacos.plugin.datasource.impl.oracle.AbstractMapperByOracle;
 
 /**
  * The dmsql implementation of ConfigMigrateMapper.

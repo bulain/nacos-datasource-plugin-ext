@@ -23,8 +23,6 @@ package com.bulain.nacos.plugin.datasource.constants;
 
 public class DataSourceConstant {
     public static final String MSSQL = "mssql";
-    public static final String PGSQL = "pgsql";
-    public static final String ORACLE = "oracle";
     public static final String DMSQL = "dmsql";
     public static final String KBSQL = "kbsql";
 }
