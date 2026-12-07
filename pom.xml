@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.bulain.nacos</groupId>
     <artifactId>nacos-datasource-plugin-ext</artifactId>
-    <version>3.2.3</version>
+    <version>3.2.4</version>
     <name>nacos-datasource-plugin-ext ${project.version}</name>
     <url>https://github.com/bulain/nacos-datasource-plugin-ext</url>
     <description>Nacos datasource extenstion</description>
@@ -22,12 +22,12 @@
         <dependency>
             <groupId>com.alibaba.nacos</groupId>
             <artifactId>nacos-common</artifactId>
-            <version>3.2.3</version>
+            <version>3.2.4</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba.nacos</groupId>
             <artifactId>nacos-datasource-plugin</artifactId>
-            <version>3.2.3</version>
+            <version>3.2.4</version>
         </dependency>
     </dependencies>
 
