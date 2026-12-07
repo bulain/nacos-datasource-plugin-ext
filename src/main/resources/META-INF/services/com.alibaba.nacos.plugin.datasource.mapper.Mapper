@@ -1,32 +1,23 @@
-com.bulain.nacos.plugin.datasource.impl.mssql.ConfigInfoBetaMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.ConfigInfoGrayMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.ConfigInfoMapperByMsSql
-com.bulain.nacos.plugin.datasource.impl.mssql.ConfigInfoTagMapperByMsSql
-com.bulain.nacos.plugin.datasource.impl.mssql.ConfigMigrateMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.ConfigTagsRelationMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.HistoryConfigInfoMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.TenantInfoMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.TenantCapacityMapperByMsSql
 com.bulain.nacos.plugin.datasource.impl.mssql.GroupCapacityMapperByMsSql
 
-com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigInfoBetaMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigInfoGrayMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigInfoMapperByDmsql
-com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigInfoTagMapperByDmsql
-com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigMigrateMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.ConfigTagsRelationMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.HistoryConfigInfoMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.TenantInfoMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.TenantCapacityMapperByDmsql
 com.bulain.nacos.plugin.datasource.impl.dmsql.GroupCapacityMapperByDmsql
 
-com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigInfoBetaMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigInfoGrayMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigInfoMapperByKbsql
-com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigInfoTagMapperByKbsql
-com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigMigrateMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.ConfigTagsRelationMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.HistoryConfigInfoMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.TenantInfoMapperByKbsql
 com.bulain.nacos.plugin.datasource.impl.kbsql.TenantCapacityMapperByKbsql
-com.bulain.nacos.plugin.datasource.impl.kbsql.GroupCapacityMapperByKbsql
+com.bulain.nacos.plugin.datasource.impl.kbsql.GroupCapacityMapperByKbsql
