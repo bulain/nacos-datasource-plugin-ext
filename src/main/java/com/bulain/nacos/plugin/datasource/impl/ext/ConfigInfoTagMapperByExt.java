@@ -32,7 +32,7 @@ public abstract class ConfigInfoTagMapperByExt extends AbstractMapperByExt imple
 
     @Override
     public MapperResult findAllConfigInfoTagForDumpAllFetchRows(MapperContext context) {
-        String sql = "SELECT t.id,data_id,group_id,tenant_id,tag_id,app_name,content,md5,gmt_modified "
+        String sql = "SELECT id,data_id,group_id,tenant_id,tag_id,app_name,content,md5,gmt_modified "
                 + " FROM config_info_tag ORDER BY id " + pageLimit(context);
         return new MapperResult(sql, Collections.emptyList());
     }

@@ -16,6 +16,8 @@
 
 package com.bulain.nacos.plugin.datasource.impl.ext;
 
+import com.alibaba.nacos.common.utils.CollectionUtils;
+import com.alibaba.nacos.plugin.datasource.constants.FieldConstant;
 import com.alibaba.nacos.plugin.datasource.mapper.ConfigInfoGrayMapper;
 import com.alibaba.nacos.plugin.datasource.model.MapperContext;
 import com.alibaba.nacos.plugin.datasource.model.MapperResult;
@@ -36,6 +38,16 @@ public abstract class ConfigInfoGrayMapperByExt extends AbstractMapperByExt impl
                 + " FROM config_info_gray ORDER BY id " + pageLimit(context);
 
         return new MapperResult(sql, Collections.emptyList());
+    }
+
+    @Override
+    public MapperResult findChangeConfig(MapperContext context) {
+        String sql = "SELECT id, data_id, group_id, tenant_id, app_name, content,gray_name,gray_rule, md5, "
+                + "gmt_modified, encrypted_data_key FROM config_info_gray WHERE "
+                + "gmt_modified >= ? and id > ? ORDER BY id "
+                + rowsLimit(context.getWhereParameter(FieldConstant.PAGE_SIZE));
+        return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.START_TIME),
+                context.getWhereParameter(FieldConstant.LAST_MAX_ID)));
     }
 
 }

@@ -33,7 +33,7 @@ public abstract class ConfigInfoBetaMapperByExt extends AbstractMapperByExt impl
     @Override
     public MapperResult findAllConfigInfoBetaForDumpAllFetchRows(MapperContext context) {
 
-        String sql = "SELECT t.id,data_id,group_id,tenant_id,app_name,content,md5,gmt_modified,beta_ips "
+        String sql = "SELECT id,data_id,group_id,tenant_id,app_name,content,md5,gmt_modified,beta_ips "
                 + " FROM config_info_beta ORDER BY id " + pageLimit(context);
 
         return new MapperResult(sql, Collections.emptyList());

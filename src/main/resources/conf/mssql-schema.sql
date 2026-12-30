@@ -26,8 +26,8 @@ CREATE TABLE config_info (
   app_name nvarchar(128),
   content ntext,
   md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00',
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   src_user varchar(128),
   src_ip varchar(50),
   c_desc nvarchar(256),
@@ -83,8 +83,8 @@ CREATE TABLE his_config_info (
   app_name nvarchar(128),
   content ntext,
   md5 varchar(32),
-  gmt_create datetime NOT NULL DEFAULT '2010-05-05 00:00:00.000',
-  gmt_modified datetime NOT NULL DEFAULT '2010-05-05 00:00:00.000',
+  gmt_create datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   src_user varchar(128),
   src_ip varchar(50),
   op_type char(10),
@@ -130,8 +130,8 @@ CREATE TABLE group_capacity (
   max_aggr_count int DEFAULT 0,
   max_aggr_size int DEFAULT 0,
   max_history_count int DEFAULT 0,
-  gmt_create datetime DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime DEFAULT '2010-05-05 00:00:00',
+  gmt_create datetime DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime DEFAULT CURRENT_TIMESTAMP,
   constraint pk_groupcapacity_1 PRIMARY KEY (id),
   constraint uk_groupcapacity_1 UNIQUE (group_id)
 );
@@ -149,8 +149,8 @@ CREATE TABLE tenant_capacity (
   max_aggr_count int DEFAULT 0,
   max_aggr_size int DEFAULT 0,
   max_history_count int DEFAULT 0,
-  gmt_create datetime DEFAULT '2010-05-05 00:00:00',
-  gmt_modified datetime DEFAULT '2010-05-05 00:00:00',
+  gmt_create datetime DEFAULT CURRENT_TIMESTAMP,
+  gmt_modified datetime DEFAULT CURRENT_TIMESTAMP,
   constraint pk_tenantcapacity_1 PRIMARY KEY (id),
   constraint uk_tenantcapacity_1 UNIQUE (tenant_id)
 );

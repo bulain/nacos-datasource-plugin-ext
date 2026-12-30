@@ -76,7 +76,7 @@ public abstract class ConfigTagsRelationMapperByExt extends AbstractMapperByExt 
             paramList.add(tagArr[i]);
         }
         where.append(") ");
-        String sql = baseSql + where + " ORDER BY id " + pageLimit(context);
+        String sql = baseSql + where + " ORDER BY a.id " + pageLimit(context);
         return new MapperResult(sql, paramList);
     }
 
@@ -124,7 +124,7 @@ public abstract class ConfigTagsRelationMapperByExt extends AbstractMapperByExt 
             paramList.add(tagArr[i]);
         }
         where.append(") ");
-        String sql = baseSql + where + " ORDER BY id " + pageLimit(context);
+        String sql = baseSql + where + " ORDER BY a.id " + pageLimit(context);
         return new MapperResult(sql, paramList);
     }
 

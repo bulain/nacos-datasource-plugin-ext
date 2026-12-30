@@ -17,10 +17,13 @@
 package com.bulain.nacos.plugin.datasource.impl.ext;
 
 import com.alibaba.nacos.common.utils.CollectionUtils;
+import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.plugin.datasource.constants.FieldConstant;
 import com.alibaba.nacos.plugin.datasource.mapper.HistoryConfigInfoMapper;
 import com.alibaba.nacos.plugin.datasource.model.MapperContext;
 import com.alibaba.nacos.plugin.datasource.model.MapperResult;
+
+import java.util.List;
 
 /**
  * The ext implementation of ConfigInfoMapper.
@@ -49,11 +52,30 @@ public abstract class HistoryConfigInfoMapperByExt extends AbstractMapperByExt i
     @Override
     public MapperResult findDeletedConfig(MapperContext context) {
         return new MapperResult(
-                "SELECT data_id, group_id, tenant_id,gmt_modified,nid " +
-                        "FROM his_config_info " +
-                        "WHERE op_type = 'D' AND gmt_modified >= ? and nid > ? " +
-                        "ORDER BY nid " + rowsLimit(context.getWhereParameter(FieldConstant.PAGE_SIZE)),
-                CollectionUtils.list(context.getWhereParameter(FieldConstant.START_TIME),
+                "SELECT id, nid, data_id, group_id, app_name, content, md5, gmt_create, gmt_modified, src_user, src_ip, "
+                        + "op_type, tenant_id, publish_type, gray_name, ext_info, encrypted_data_key FROM his_config_info "
+                        + "WHERE op_type = 'D' AND publish_type = ? and gmt_modified >= ? and nid > ? "
+                        + "ORDER BY nid " + rowsLimit(context.getWhereParameter(FieldConstant.PAGE_SIZE)),
+                CollectionUtils.list(context.getWhereParameter(FieldConstant.PUBLISH_TYPE),
+                        context.getWhereParameter(FieldConstant.START_TIME),
                         context.getWhereParameter(FieldConstant.LAST_MAX_ID)));
+    }
+
+    @Override
+    public MapperResult getNextHistoryInfo(MapperContext context) {
+        String sql = "SELECT nid,data_id,group_id,tenant_id,app_name,content,md5,src_user,src_ip,op_type,publish_type,"
+                + "gray_name,ext_info,gmt_create,gmt_modified,encrypted_data_key FROM his_config_info "
+                + "WHERE data_id = ? AND group_id = ? AND tenant_id = ? AND publish_type = ? "
+                + (StringUtils.isBlank(context.getContextParameter(FieldConstant.GRAY_NAME)) ? "" : "AND gray_name = ? ")
+                + "AND nid > ? ORDER BY nid " + rowsLimit(1);
+        List<Object> paramList = CollectionUtils.list(context.getWhereParameter(FieldConstant.DATA_ID),
+                context.getWhereParameter(FieldConstant.GROUP_ID),
+                context.getWhereParameter(FieldConstant.TENANT_ID),
+                context.getWhereParameter(FieldConstant.PUBLISH_TYPE),
+                context.getWhereParameter(FieldConstant.NID));
+        if (!StringUtils.isEmpty(context.getContextParameter(FieldConstant.GRAY_NAME))) {
+            paramList.add(4, context.getWhereParameter(FieldConstant.GRAY_NAME));
+        }
+        return new MapperResult(sql, paramList);
     }
 }

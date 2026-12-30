@@ -24,8 +24,8 @@ create table config_info (
   group_id varchar(128),
   content text not null,
   md5 varchar(32),
-  gmt_create date not null default localtimestamp,
-  gmt_modified date not null default localtimestamp,
+  gmt_create timestamp not null default localtimestamp,
+  gmt_modified timestamp not null default localtimestamp,
   src_user text,
   src_ip varchar(50),
   app_name varchar(128),
@@ -95,8 +95,8 @@ create table group_capacity (
   max_aggr_count integer not null default '0',
   max_aggr_size integer not null default '0',
   max_history_count integer not null default '0',
-  gmt_create date not null default localtimestamp,
-  gmt_modified date not null default localtimestamp,
+  gmt_create timestamp not null default localtimestamp,
+  gmt_modified timestamp not null default localtimestamp,
   primary key (id)
 );
 create unique index uk_groupcapacity_1 on group_capacity (group_id);
@@ -113,8 +113,8 @@ create table his_config_info (
   app_name varchar(128),
   content text not null,
   md5 varchar(32),
-  gmt_create date not null default localtimestamp,
-  gmt_modified date not null default localtimestamp,
+  gmt_create timestamp not null default localtimestamp,
+  gmt_modified timestamp not null default localtimestamp,
   src_user text,
   src_ip varchar(50),
   op_type char(10),
@@ -143,8 +143,8 @@ create table tenant_capacity (
   max_aggr_count integer not null default '0',
   max_aggr_size integer not null default '0',
   max_history_count integer not null default '0',
-  gmt_create date not null default localtimestamp,
-  gmt_modified date not null default localtimestamp,
+  gmt_create timestamp not null default localtimestamp,
+  gmt_modified timestamp not null default localtimestamp,
   primary key (id)
 );
 create unique index uk_tenantcapacity_1 on tenant_capacity (tenant_id);

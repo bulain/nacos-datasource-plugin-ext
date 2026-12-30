@@ -21,6 +21,7 @@ import com.alibaba.nacos.plugin.datasource.model.MapperContext;
 import com.bulain.nacos.plugin.datasource.constants.DataSourceConstant;
 import com.bulain.nacos.plugin.datasource.enums.dmsql.TrustedDmsqlFunctionEnum;
 import com.bulain.nacos.plugin.datasource.enums.kbsql.TrustedKbsqlFunctionEnum;
+import com.bulain.nacos.plugin.datasource.enums.mssql.TrustedMssqlFunctionEnum;
 import com.bulain.nacos.plugin.datasource.enums.oracle.TrustedOracleFunctionEnum;
 import com.bulain.nacos.plugin.datasource.enums.pgsql.TrustedPgsqlFunctionEnum;
 
@@ -37,13 +38,13 @@ public abstract class AbstractMapperByExt extends AbstractMapper {
         if (DataSourceConstant.ORACLE.equals(dataSource)) {
             return TrustedOracleFunctionEnum.getFunctionByName(functionName);
         } else if (DataSourceConstant.MSSQL.equals(dataSource)) {
-            return TrustedDmsqlFunctionEnum.getFunctionByName(functionName);
+            return TrustedMssqlFunctionEnum.getFunctionByName(functionName);
         } else if (DataSourceConstant.DMSQL.equals(dataSource)) {
             return TrustedDmsqlFunctionEnum.getFunctionByName(functionName);
         } else if (DataSourceConstant.PGSQL.equals(dataSource)) {
             return TrustedPgsqlFunctionEnum.getFunctionByName(functionName);
         } else if (DataSourceConstant.KBSQL.equals(dataSource)) {
-            TrustedKbsqlFunctionEnum.getFunctionByName(functionName);
+            return TrustedKbsqlFunctionEnum.getFunctionByName(functionName);
         }
         return TrustedMysqlFunctionEnum.getFunctionByName(functionName);
     }
