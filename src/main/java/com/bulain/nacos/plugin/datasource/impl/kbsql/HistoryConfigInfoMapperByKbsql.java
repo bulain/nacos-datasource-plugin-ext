@@ -33,7 +33,7 @@ public class HistoryConfigInfoMapperByKbsql extends AbstractMapperByKbsql implem
     
     @Override
     public MapperResult removeConfigHistory(MapperContext context) {
-        String sql = "DELETE FROM his_config_info WHERE gmt_modified < ? OFFSET 0 LIMIT ?";
+        String sql = "DELETE FROM his_config_info WHERE id IN (SELECT id FROM his_config_info WHERE gmt_modified < ? LIMIT ?)";
         return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.START_TIME),
                 context.getWhereParameter(FieldConstant.LIMIT_SIZE)));
     }

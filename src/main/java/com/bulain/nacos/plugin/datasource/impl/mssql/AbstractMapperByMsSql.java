@@ -22,4 +22,9 @@ public abstract class AbstractMapperByMsSql extends AbstractMapper {
         return DataSourceConstant.MSSQL;
     }
 
+    @Override
+    public String getLikeEscapeClause() {
+        return LIKE_ESCAPE_CLAUSE;
+    }
+
 }

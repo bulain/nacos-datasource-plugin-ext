@@ -64,7 +64,7 @@ public class ConfigTagsRelationMapperByDmsql extends AbstractMapperByDmsql imple
             paramList.add(appName);
         }
         if (!StringUtils.isBlank(content)) {
-            where.append(" AND a.content LIKE ? ");
+            where.append(" AND a.content LIKE ? " + getLikeEscapeClause());
             paramList.add(content);
         }
         where.append(" AND b.tag_name IN (");
@@ -93,18 +93,18 @@ public class ConfigTagsRelationMapperByDmsql extends AbstractMapperByDmsql imple
         List<Object> paramList = new ArrayList<>();
         StringBuilder where = new StringBuilder(" WHERE ");
         final String baseSql =
-                "SELECT a.ID,a.data_id,a.group_id,a.tenant_id,a.app_name,a.content FROM config_info  a LEFT JOIN "
+                "SELECT a.id,a.data_id,a.group_id,a.tenant_id,a.app_name,a.content FROM config_info  a LEFT JOIN "
                         + "config_tags_relation b ON a.id=b.id ";
         
-        where.append(" a.tenant_id LIKE ? ");
+        where.append(" a.tenant_id LIKE ? " + getLikeEscapeClause());
         paramList.add(tenantId);
         
         if (!StringUtils.isBlank(dataId)) {
-            where.append(" AND a.data_id LIKE ? ");
+            where.append(" AND a.data_id LIKE ? " + getLikeEscapeClause());
             paramList.add(dataId);
         }
         if (!StringUtils.isBlank(group)) {
-            where.append(" AND a.group_id LIKE ? ");
+            where.append(" AND a.group_id LIKE ? " + getLikeEscapeClause());
             paramList.add(group);
         }
         if (!StringUtils.isBlank(appName)) {
@@ -112,7 +112,7 @@ public class ConfigTagsRelationMapperByDmsql extends AbstractMapperByDmsql imple
             paramList.add(appName);
         }
         if (!StringUtils.isBlank(content)) {
-            where.append(" AND a.content LIKE ? ");
+            where.append(" AND a.content LIKE ? " + getLikeEscapeClause());
             paramList.add(content);
         }
         

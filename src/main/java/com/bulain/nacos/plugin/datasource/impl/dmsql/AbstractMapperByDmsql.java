@@ -36,4 +36,9 @@ public abstract class AbstractMapperByDmsql extends AbstractMapper {
         return DataSourceConstant.DMSQL;
     }
 
+    @Override
+    public String getLikeEscapeClause() {
+        return LIKE_ESCAPE_CLAUSE;
+    }
+
 }
