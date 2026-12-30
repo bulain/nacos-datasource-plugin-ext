@@ -81,11 +81,9 @@ public class ConfigInfoMapperByKbsql extends AbstractMapperByKbsql implements Co
     
     @Override
     public MapperResult findAllConfigInfoBaseFetchRows(MapperContext context) {
-        String appName = (String) context.getWhereParameter(FieldConstant.APP_NAME);
-        final String tenantId = (String) context.getWhereParameter(FieldConstant.TENANT_ID);
-        
         String sql = "SELECT t.id,data_id,group_id,content,md5"
-                + " FROM ( SELECT id FROM config_info ORDER BY id OFFSET ? LIMIT ?  ) "
+                + " FROM ( SELECT id FROM config_info ORDER BY id OFFSET " + context.getStartRow() + " LIMIT "
+                + context.getPageSize() + " ) "
                 + " g, config_info t  WHERE g.id = t.id ";
         return new MapperResult(sql, Collections.emptyList());
     }
@@ -168,7 +166,7 @@ public class ConfigInfoMapperByKbsql extends AbstractMapperByKbsql implements Co
             paramList.add(dataId);
         }
         if (!StringUtils.isBlank(group)) {
-            where += " AND group_id LIKE ";
+            where += " AND group_id LIKE ? ";
             paramList.add(group);
         }
         if (!StringUtils.isBlank(content)) {

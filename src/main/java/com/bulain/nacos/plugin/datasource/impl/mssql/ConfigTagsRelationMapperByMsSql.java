@@ -76,8 +76,8 @@ public class ConfigTagsRelationMapperByMsSql extends AbstractMapperByMsSql imple
             paramList.add(tagArr[i]);
         }
         where.append(") ");
-        String sql = baseSql + where + " OFFSET " + context.getStartRow() + " ROWS FETCH NEXT " + context.getPageSize()
-                + " ROWS ONLY";
+        String sql = baseSql + where + " ORDER BY a.id OFFSET " + context.getStartRow() + " ROWS FETCH NEXT "
+                + context.getPageSize() + " ROWS ONLY";
         return new MapperResult(sql, paramList);
     }
     
@@ -93,7 +93,7 @@ public class ConfigTagsRelationMapperByMsSql extends AbstractMapperByMsSql imple
         List<Object> paramList = new ArrayList<>();
         StringBuilder where = new StringBuilder(" WHERE ");
         final String baseSql =
-                "SELECT a.ID,a.data_id,a.group_id,a.tenant_id,a.app_name,a.content FROM config_info  a LEFT JOIN "
+                "SELECT a.id,a.data_id,a.group_id,a.tenant_id,a.app_name,a.content FROM config_info  a LEFT JOIN "
                         + "config_tags_relation b ON a.id=b.id ";
         
         where.append(" a.tenant_id LIKE ? ");
@@ -125,8 +125,8 @@ public class ConfigTagsRelationMapperByMsSql extends AbstractMapperByMsSql imple
             paramList.add(tagArr[i]);
         }
         where.append(") ");
-        String sql = baseSql + where + " OFFSET " + context.getStartRow() + " ROWS FETCH NEXT " + context.getPageSize()
-                + " ROWS ONLY";
+        String sql = baseSql + where + " ORDER BY a.id OFFSET " + context.getStartRow() + " ROWS FETCH NEXT "
+                + context.getPageSize() + " ROWS ONLY";
         return new MapperResult(sql, paramList);
     }
     

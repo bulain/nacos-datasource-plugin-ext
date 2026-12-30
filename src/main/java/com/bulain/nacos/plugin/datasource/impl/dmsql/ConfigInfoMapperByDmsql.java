@@ -43,9 +43,9 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
         final String tenantId = (String) context.getWhereParameter(FieldConstant.TENANT_ID);
         
         String sql =
-                "SELECT ID,data_id,group_id,tenant_id,app_name,content FROM config_info WHERE tenant_id LIKE ? AND "
-                        + "app_name = ?" + " OFFSET " + context.getStartRow() + " ROWS FETCH NEXT "
-                        + context.getPageSize() + " ROWS ONLY";
+                "SELECT id,data_id,group_id,tenant_id,app_name,content FROM config_info WHERE tenant_id LIKE ? "
+                        + "AND app_name = ?" + " OFFSET " + context.getStartRow()
+                        + " ROWS FETCH NEXT " + context.getPageSize() + " ROWS ONLY";
         
         return new MapperResult(sql, CollectionUtils.list(tenantId, appName));
     }
@@ -72,7 +72,8 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     public MapperResult findAllConfigKey(MapperContext context) {
         
         String sql = " SELECT data_id,group_id,app_name FROM "
-                + " ( SELECT id FROM config_info WHERE tenant_id LIKE ? ORDER BY id OFFSET " + context.getStartRow()
+                + " ( SELECT id FROM config_info WHERE tenant_id LIKE ? "
+                + "ORDER BY id OFFSET " + context.getStartRow()
                 + " ROWS FETCH NEXT " + context.getPageSize() + " ROWS ONLY ) "
                 + "g, config_info t  WHERE g.id = t.id ";
         return new MapperResult(sql,
@@ -92,7 +93,7 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     public MapperResult findAllConfigInfoFragment(MapperContext context) {
         
         return new MapperResult(
-                "SELECT id,data_id,group_id,tenant_id,app_name,content,md5,gmt_modified,type FROM config_info WHERE id > ? "
+                "SELECT id,data_id,group_id,tenant_id,app_name,content,md5,gmt_modified,type,encrypted_data_key FROM config_info WHERE id > ? "
                         + "ORDER BY id ASC OFFSET " + context.getStartRow() + " ROWS FETCH NEXT "
                         + context.getPageSize() + " ROWS ONLY",
                 CollectionUtils.list(context.getWhereParameter(FieldConstant.ID)));
@@ -100,7 +101,7 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     
     @Override
     public MapperResult findChangeConfigFetchRows(MapperContext context) {
-        final String tenant = (String) context.getWhereParameter(FieldConstant.TENANT);
+        final String tenant = (String) context.getWhereParameter(FieldConstant.TENANT_ID);
         final String dataId = (String) context.getWhereParameter(FieldConstant.DATA_ID);
         final String group = (String) context.getWhereParameter(FieldConstant.GROUP_ID);
         final String appName = (String) context.getWhereParameter(FieldConstant.APP_NAME);
@@ -148,14 +149,14 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     @Override
     public MapperResult listGroupKeyMd5ByPageFetchRows(MapperContext context) {
         
-        return new MapperResult(" SELECT t.id,data_id,group_id,tenant_id,app_name,type,md5,gmt_modified "
+        return new MapperResult(" SELECT t.id,data_id,group_id,tenant_id,app_name,type,md5,gmt_modified,encrypted_data_key "
                 + "FROM ( SELECT id FROM config_info ORDER BY id OFFSET " + context.getStartRow() + " ROWS FETCH NEXT "
                 + context.getPageSize() + " ROWS ONLY ) g, config_info t WHERE g.id = t.id", Collections.emptyList());
     }
     
     @Override
     public MapperResult findConfigInfoBaseLikeFetchRows(MapperContext context) {
-        final String tenant = (String) context.getWhereParameter(FieldConstant.TENANT);
+        final String content = (String) context.getWhereParameter(FieldConstant.CONTENT);
         final String dataId = (String) context.getWhereParameter(FieldConstant.DATA_ID);
         final String group = (String) context.getWhereParameter(FieldConstant.GROUP_ID);
         
@@ -170,9 +171,9 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
             where += " AND group_id LIKE ? ";
             paramList.add(group);
         }
-        if (!StringUtils.isBlank(tenant)) {
+        if (!StringUtils.isBlank(content)) {
             where += " AND content LIKE ? ";
-            paramList.add(tenant);
+            paramList.add(content);
         }
         return new MapperResult(
                 sqlFetchRows + where + " OFFSET " + context.getStartRow() + " ROWS FETCH NEXT " + context.getPageSize()
@@ -189,7 +190,7 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
         
         List<Object> paramList = new ArrayList<>();
         
-        final String sql = "SELECT id,data_id,group_id,tenant_id,app_name,content,type FROM config_info";
+        final String sql = "SELECT id,data_id,group_id,tenant_id,app_name,content,type,encrypted_data_key FROM config_info";
         StringBuilder where = new StringBuilder(" WHERE ");
         where.append(" tenant_id=? ");
         paramList.add(tenantId);
@@ -264,7 +265,8 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     @Override
     public MapperResult findAllConfigInfoFetchRows(MapperContext context) {
         return new MapperResult(" SELECT t.id,data_id,group_id,tenant_id,app_name,content,md5 "
-                + " FROM ( SELECT id FROM config_info  WHERE tenant_id LIKE ? ORDER BY id OFFSET ? ROWS FETCH NEXT ? ROWS ONLY )"
+                + " FROM ( SELECT id FROM config_info  WHERE tenant_id LIKE ? "
+                + "ORDER BY id OFFSET ? ROWS FETCH NEXT ? ROWS ONLY )"
                 + " g, config_info t  WHERE g.id = t.id ",
                 CollectionUtils.list(context.getWhereParameter(FieldConstant.TENANT_ID), context.getStartRow(),
                         context.getPageSize()));
@@ -273,7 +275,7 @@ public class ConfigInfoMapperByDmsql extends AbstractMapperByDmsql implements Co
     @Override
     public MapperResult findChangeConfig(MapperContext context) {
         String sql =
-                "SELECT id, data_id, group_id, tenant_id, app_name, content, gmt_modified, encrypted_data_key FROM config_info WHERE "
+                "SELECT id, data_id, group_id, tenant_id, app_name, content, md5, gmt_modified, encrypted_data_key FROM config_info WHERE "
                         + "gmt_modified >= ? and id > ? order by id OFFSET 0 ROWS FETCH NEXT ? ROWS ONLY";
         return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.START_TIME),
                 context.getWhereParameter(FieldConstant.LAST_MAX_ID),
