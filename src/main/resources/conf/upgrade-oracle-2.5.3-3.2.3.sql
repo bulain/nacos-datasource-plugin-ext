@@ -1,8 +1,22 @@
 /*
  * Nacos 2.5.3 -> 3.2.3 升级脚本（Oracle）
  * 执行前请先备份数据库，脚本只需执行一次。
- * 2.5.3 Oracle 表结构已满足 3.2.3 要求，仅需新增 AI 资源相关表。
+ * 2.5.3 Oracle 基础表结构已满足 3.2.3 要求，仅需对齐 config_info_gray 索引/字段并新增 AI 资源相关表。
  */
+
+/******************************************/
+/* 1. 对齐 config_info_gray 索引与字段类型 */
+/******************************************/
+DROP INDEX UK_CONFIGINFOGRAY_1;
+DROP INDEX IDX_CONFIGINFOGRAY_1;
+DROP INDEX IDX_CONFIGINFOGRAY_2;
+
+-- DATA_ID 由 NVARCHAR2 调整为 VARCHAR2，若存在当前字符集无法表示的字符需先人工处理
+ALTER TABLE CONFIG_INFO_GRAY MODIFY DATA_ID VARCHAR2(255) NOT NULL;
+
+CREATE UNIQUE INDEX UK_CONFIGINFOGRAY_1 ON CONFIG_INFO_GRAY (DATA_ID,GROUP_ID,TENANT_ID,GRAY_NAME);
+CREATE INDEX IDX_CONFIGINFOGRAY_2 ON CONFIG_INFO_GRAY (DATA_ID,GMT_MODIFIED);
+CREATE INDEX IDX_CONFIGINFOGRAY_3 ON CONFIG_INFO_GRAY (GMT_MODIFIED);
 
 /******************************************/
 /*   表名称 = pipeline_execution   */

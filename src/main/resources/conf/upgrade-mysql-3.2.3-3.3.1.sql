@@ -21,9 +21,9 @@ ALTER TABLE `ai_resource_version` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8m
 /******************************************/
 /* 2. permissions.resource 由 varchar(128) 加宽到 varchar(512) */
 /******************************************/
+ALTER TABLE `permissions` ENGINE=InnoDB, DEFAULT CHARSET=utf8mb4, ROW_FORMAT=DYNAMIC;
 ALTER TABLE `permissions`
     MODIFY `resource` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'resource';
-ALTER TABLE `permissions` ENGINE=InnoDB, DEFAULT CHARSET=utf8mb4, ROW_FORMAT=DYNAMIC;
 
 /******************************************/
 /*   表名称 = ai_resource_search_document       */
